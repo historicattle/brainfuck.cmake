@@ -1,11 +1,9 @@
 cmake_minimum_required(VERSION 3.23)
 
-# project(brainfuck)
-
-# add_executable(fuckme)
-# target_sources(fuckme
-#   PRIVATE
-#     src/brain.cmake
-# )
-
 include(src/brain.cmake)
+
+if(NOT DEFINED CMAKE_ARGV3)
+  message("Usage: cmake -P CMakeLists.txt <your brainfuck>\n")
+endif()
+
+run("${CMAKE_ARGV3}")
